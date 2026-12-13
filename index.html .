@@ -40,7 +40,7 @@ h1 {
     color: #64748b;
 }
 
-/* ฟอร์มเพิ่มข้อมูล */
+/* ฟอร์มเพิ่มและแก้ไขข้อมูล */
 .form-box {
     margin: 25px 0;
     padding: 18px;
@@ -118,6 +118,37 @@ button:disabled {
     cursor: wait;
 }
 
+/* ปุ่มจัดการข้อมูล */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.action-buttons button {
+    padding: 7px 9px;
+    font-size: 12px;
+}
+
+.edit-btn {
+    background: #f59e0b;
+}
+
+.return-btn {
+    background: #16a34a;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+.cancel-btn {
+    background: #64748b;
+    margin-left: 5px;
+}
+
 #errorBox {
     display: none;
     padding: 14px;
@@ -160,11 +191,12 @@ th {
     color: white;
 }
 
-th:nth-child(1) { width: 8%; }
-th:nth-child(2) { width: 22%; }
-th:nth-child(3) { width: 22%; }
-th:nth-child(4) { width: 17%; }
-th:nth-child(5) { width: 31%; }
+th:nth-child(1) { width: 7%; }
+th:nth-child(2) { width: 17%; }
+th:nth-child(3) { width: 17%; }
+th:nth-child(4) { width: 13%; }
+th:nth-child(5) { width: 23%; }
+th:nth-child(6) { width: 23%; }
 
 tr:nth-child(even) {
     background: #f8fafc;
@@ -210,6 +242,16 @@ tr:nth-child(even) {
         font-size: 11px;
         padding: 8px 3px;
     }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .action-buttons button {
+        width: 100%;
+        padding: 6px 3px;
+        font-size: 10px;
+    }
 }
 </style>
 </head>
@@ -221,9 +263,9 @@ tr:nth-child(even) {
     <h1>ระบบยืมอุปกรณ์กีฬา</h1>
     <p class="subtitle">รายการยืมและคืนอุปกรณ์กีฬา</p>
 
-    <!-- ฟอร์มเพิ่มข้อมูลการยืม -->
+    <!-- ฟอร์มเพิ่มและแก้ไขข้อมูล -->
     <div class="form-box">
-        <h2>บันทึกการยืมอุปกรณ์</h2>
+        <h2 id="formTitle">บันทึกการยืมอุปกรณ์</h2>
 
         <form id="borrowForm">
 
@@ -249,6 +291,16 @@ tr:nth-child(even) {
 
             <button type="submit" id="saveBtn">
                 บันทึกข้อมูล
+            </button>
+
+            <button
+                type="button"
+                id="cancelBtn"
+                class="cancel-btn"
+                style="display:none;"
+                onclick="cancelEdit()"
+            >
+                ยกเลิก
             </button>
 
             <div id="successMessage" role="status"></div>
@@ -277,6 +329,7 @@ tr:nth-child(even) {
                     <th>borrower</th>
                     <th>status</th>
                     <th>created_at</th>
+                    <th>จัดการ</th>
                 </tr>
             </thead>
 
@@ -294,6 +347,10 @@ const SUPABASE_URL =
 
 const SUPABASE_KEY =
     "sb_publishable_L1-6GdTit80Xt7BB2DDOGg_O_jNFn1-";
+
+// เก็บ ID ของรายการที่กำลังแก้ไข
+let editingId = null;
+
 
 // 2. โหลดข้อมูลจากตาราง borrow
 async function loadData() {
@@ -346,7 +403,7 @@ async function loadData() {
 
             table.innerHTML = `
                 <tr>
-                    <td colspan="5" class="empty">
+                    <td colspan="6" class="empty">
                         ยังไม่มีข้อมูลการยืมอุปกรณ์
                     </td>
                 </tr>
@@ -410,6 +467,41 @@ async function loadData() {
 
             });
 
+            // เพิ่มปุ่มจัดการในแต่ละแถว
+            const actionCell = document.createElement("td");
+
+            const actionDiv = document.createElement("div");
+            actionDiv.className = "action-buttons";
+
+            // ปุ่มแก้ไข
+            const editButton = document.createElement("button");
+            editButton.type = "button";
+            editButton.className = "edit-btn";
+            editButton.textContent = "แก้ไข";
+            editButton.onclick = () => editData(item);
+
+            // ปุ่มคืนแล้ว
+            const returnButton = document.createElement("button");
+            returnButton.type = "button";
+            returnButton.className = "return-btn";
+            returnButton.textContent = "คืนแล้ว";
+            returnButton.disabled = item.status === "คืนแล้ว";
+            returnButton.onclick = () => returnData(item.id);
+
+            // ปุ่มลบ
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "delete-btn";
+            deleteButton.textContent = "ลบ";
+            deleteButton.onclick = () => deleteData(item.id);
+
+            actionDiv.appendChild(editButton);
+            actionDiv.appendChild(returnButton);
+            actionDiv.appendChild(deleteButton);
+
+            actionCell.appendChild(actionDiv);
+            row.appendChild(actionCell);
+
             table.appendChild(row);
 
         });
@@ -428,7 +520,7 @@ async function loadData() {
 
         table.innerHTML = `
             <tr>
-                <td colspan="5" class="empty">
+                <td colspan="6" class="empty">
                     ไม่สามารถโหลดข้อมูลได้
                 </td>
             </tr>
@@ -441,7 +533,169 @@ async function loadData() {
     }
 }
 
-// 8. เพิ่มข้อมูลใหม่ลงในตาราง borrow
+
+// 3. เปิดฟอร์มแก้ไขพร้อมข้อมูลเดิม
+function editData(data) {
+
+    editingId = data.id;
+
+    document.getElementById("item").value = data.item ?? "";
+    document.getElementById("borrower").value = data.borrower ?? "";
+
+    document.getElementById("formTitle").textContent =
+        "แก้ไขข้อมูลการยืม";
+
+    document.getElementById("saveBtn").textContent =
+        "บันทึกการแก้ไข";
+
+    document.getElementById("cancelBtn").style.display =
+        "inline-block";
+
+    document.getElementById("itemError").textContent = "";
+    document.getElementById("borrowerError").textContent = "";
+
+    document.getElementById("successMessage").style.display = "none";
+    document.getElementById("errorBox").style.display = "none";
+
+    document.getElementById("borrowForm").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+// 4. ยกเลิกการแก้ไข
+function cancelEdit() {
+
+    editingId = null;
+
+    document.getElementById("borrowForm").reset();
+
+    document.getElementById("formTitle").textContent =
+        "บันทึกการยืมอุปกรณ์";
+
+    document.getElementById("saveBtn").textContent =
+        "บันทึกข้อมูล";
+
+    document.getElementById("cancelBtn").style.display =
+        "none";
+
+    document.getElementById("itemError").textContent = "";
+    document.getElementById("borrowerError").textContent = "";
+
+    document.getElementById("successMessage").style.display = "none";
+
+}
+
+
+// 5. เปลี่ยนสถานะเป็นคืนแล้ว
+async function returnData(id) {
+
+    if (!confirm("ยืนยันว่ารายการนี้คืนอุปกรณ์แล้วใช่หรือไม่?")) {
+        return;
+    }
+
+    const errorBox = document.getElementById("errorBox");
+
+    errorBox.style.display = "none";
+
+    try {
+
+        const url =
+            `${SUPABASE_URL}/rest/v1/borrow?id=eq.${encodeURIComponent(id)}`;
+
+        const response = await fetch(url, {
+            method: "PATCH",
+            headers: {
+                "apikey": SUPABASE_KEY,
+                "Content-Type": "application/json",
+                "Prefer": "return=minimal"
+            },
+            body: JSON.stringify({
+                status: "คืนแล้ว"
+            })
+        });
+
+        if (!response.ok) {
+            const message = await response.text();
+
+            throw new Error(
+                `HTTP ${response.status}: ${message}`
+            );
+        }
+
+        alert("เปลี่ยนสถานะเป็นคืนแล้วสำเร็จ!");
+
+        await loadData();
+
+    } catch (error) {
+
+        console.error("Supabase Update Status Error:", error);
+
+        errorBox.style.display = "block";
+        errorBox.textContent =
+            "เปลี่ยนสถานะไม่สำเร็จ: " + error.message;
+
+    }
+
+}
+
+
+// 6. ลบข้อมูล
+async function deleteData(id) {
+
+    if (!confirm("คุณต้องการลบรายการนี้ใช่หรือไม่? ข้อมูลจะถูกลบถาวร")) {
+        return;
+    }
+
+    const errorBox = document.getElementById("errorBox");
+
+    errorBox.style.display = "none";
+
+    try {
+
+        const url =
+            `${SUPABASE_URL}/rest/v1/borrow?id=eq.${encodeURIComponent(id)}`;
+
+        const response = await fetch(url, {
+            method: "DELETE",
+            headers: {
+                "apikey": SUPABASE_KEY,
+                "Prefer": "return=minimal"
+            }
+        });
+
+        if (!response.ok) {
+            const message = await response.text();
+
+            throw new Error(
+                `HTTP ${response.status}: ${message}`
+            );
+        }
+
+        // ถ้ากำลังแก้ไขรายการเดียวกับที่ลบ ให้ยกเลิกการแก้ไข
+        if (editingId === id) {
+            cancelEdit();
+        }
+
+        alert("ลบข้อมูลสำเร็จ!");
+
+        await loadData();
+
+    } catch (error) {
+
+        console.error("Supabase Delete Error:", error);
+
+        errorBox.style.display = "block";
+        errorBox.textContent =
+            "ลบข้อมูลไม่สำเร็จ: " + error.message;
+
+    }
+
+}
+
+
+// 7. เพิ่มข้อมูลใหม่หรือบันทึกการแก้ไข
 document.getElementById("borrowForm")
 .addEventListener("submit", async function(event) {
 
@@ -482,25 +736,53 @@ document.getElementById("borrowForm")
     }
 
     saveBtn.disabled = true;
-    saveBtn.textContent = "กำลังบันทึก...";
+    saveBtn.textContent = editingId !== null
+        ? "กำลังบันทึกการแก้ไข..."
+        : "กำลังบันทึก...";
 
     try {
 
-        const url = `${SUPABASE_URL}/rest/v1/borrow`;
+        let url;
+        let method;
+        let body;
+
+        if (editingId !== null) {
+
+            // แก้ไขข้อมูลเดิม
+            url =
+                `${SUPABASE_URL}/rest/v1/borrow?id=eq.${encodeURIComponent(editingId)}`;
+
+            method = "PATCH";
+
+            body = {
+                item: item,
+                borrower: borrower
+            };
+
+        } else {
+
+            // เพิ่มข้อมูลใหม่
+            url = `${SUPABASE_URL}/rest/v1/borrow`;
+
+            method = "POST";
+
+            body = {
+                item: item,
+                borrower: borrower,
+                status: "ยืมอยู่",
+                created_at: new Date().toISOString()
+            };
+
+        }
 
         const response = await fetch(url, {
-            method: "POST",
+            method: method,
             headers: {
                 "apikey": SUPABASE_KEY,
                 "Content-Type": "application/json",
                 "Prefer": "return=minimal"
             },
-            body: JSON.stringify({
-                item: item,
-                borrower: borrower,
-                status: "ยืมอยู่",
-                created_at: new Date().toISOString()
-            })
+            body: JSON.stringify(body)
         });
 
         if (!response.ok) {
@@ -512,17 +794,41 @@ document.getElementById("borrowForm")
         }
 
         // บันทึกสำเร็จ
+        const wasEditing = editingId !== null;
+
         document.getElementById("borrowForm").reset();
 
-        successMessage.textContent = "บันทึกข้อมูลสำเร็จ!";
+        // คืนค่าฟอร์มเป็นโหมดเพิ่มข้อมูล
+        editingId = null;
+
+        document.getElementById("formTitle").textContent =
+            "บันทึกการยืมอุปกรณ์";
+
+        document.getElementById("saveBtn").textContent =
+            "บันทึกข้อมูล";
+
+        document.getElementById("cancelBtn").style.display =
+            "none";
+
+        successMessage.textContent = wasEditing
+            ? "แก้ไขข้อมูลสำเร็จ!"
+            : "บันทึกข้อมูลสำเร็จ!";
+
         successMessage.style.display = "block";
 
         // โหลดรายการใหม่
         await loadData();
 
+        // แสดงข้อความสำเร็จหลังโหลดข้อมูล
+        successMessage.textContent = wasEditing
+            ? "แก้ไขข้อมูลสำเร็จ!"
+            : "บันทึกข้อมูลสำเร็จ!";
+
+        successMessage.style.display = "block";
+
     } catch (error) {
 
-        console.error("Supabase Insert Error:", error);
+        console.error("Supabase Insert/Update Error:", error);
 
         errorBox.style.display = "block";
         errorBox.textContent =
@@ -531,13 +837,17 @@ document.getElementById("borrowForm")
     } finally {
 
         saveBtn.disabled = false;
-        saveBtn.textContent = "บันทึกข้อมูล";
+
+        saveBtn.textContent = editingId !== null
+            ? "บันทึกการแก้ไข"
+            : "บันทึกข้อมูล";
 
     }
 
 });
 
-// 7. โหลดข้อมูลเมื่อเปิดหน้าเว็บ
+
+// 8. โหลดข้อมูลเมื่อเปิดหน้าเว็บ
 loadData();
 
 </script>
