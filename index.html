@@ -40,6 +40,60 @@ h1 {
     color: #64748b;
 }
 
+/* ฟอร์มเพิ่มข้อมูล */
+.form-box {
+    margin: 25px 0;
+    padding: 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.form-box h2 {
+    margin-top: 0;
+    font-size: 20px;
+    color: #2563eb;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+.field-error {
+    display: block;
+    margin-top: 5px;
+    color: #dc2626;
+    font-size: 13px;
+}
+
+#successMessage {
+    display: none;
+    margin-top: 12px;
+    padding: 12px;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 8px;
+}
+
 .toolbar {
     display: flex;
     justify-content: space-between;
@@ -166,6 +220,41 @@ tr:nth-child(even) {
 
     <h1>ระบบยืมอุปกรณ์กีฬา</h1>
     <p class="subtitle">รายการยืมและคืนอุปกรณ์กีฬา</p>
+
+    <!-- ฟอร์มเพิ่มข้อมูลการยืม -->
+    <div class="form-box">
+        <h2>บันทึกการยืมอุปกรณ์</h2>
+
+        <form id="borrowForm">
+
+            <div class="form-group">
+                <label for="item">ของที่ยืม (item)</label>
+                <input
+                    type="text"
+                    id="item"
+                    placeholder="กรอกชื่ออุปกรณ์ที่ยืม"
+                >
+                <span id="itemError" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="borrower">ผู้ยืม (borrower)</label>
+                <input
+                    type="text"
+                    id="borrower"
+                    placeholder="กรอกชื่อผู้ยืม"
+                >
+                <span id="borrowerError" class="field-error"></span>
+            </div>
+
+            <button type="submit" id="saveBtn">
+                บันทึกข้อมูล
+            </button>
+
+            <div id="successMessage" role="status"></div>
+
+        </form>
+    </div>
 
     <div class="toolbar">
         <span id="count">กำลังโหลดข้อมูล...</span>
@@ -351,6 +440,102 @@ async function loadData() {
 
     }
 }
+
+// 8. เพิ่มข้อมูลใหม่ลงในตาราง borrow
+document.getElementById("borrowForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const itemInput = document.getElementById("item");
+    const borrowerInput = document.getElementById("borrower");
+
+    const itemError = document.getElementById("itemError");
+    const borrowerError = document.getElementById("borrowerError");
+
+    const saveBtn = document.getElementById("saveBtn");
+    const errorBox = document.getElementById("errorBox");
+    const successMessage = document.getElementById("successMessage");
+
+    const item = itemInput.value.trim();
+    const borrower = borrowerInput.value.trim();
+
+    // ล้างข้อความแจ้งเตือนเดิม
+    itemError.textContent = "";
+    borrowerError.textContent = "";
+    errorBox.style.display = "none";
+    successMessage.style.display = "none";
+
+    // ตรวจสอบช่องของที่ยืม
+    if (item === "") {
+        itemError.textContent = "กรุณากรอกของที่ยืม";
+    }
+
+    // ตรวจสอบช่องผู้ยืม
+    if (borrower === "") {
+        borrowerError.textContent = "กรุณากรอกชื่อผู้ยืม";
+    }
+
+    // ถ้ากรอกไม่ครบ หยุดการบันทึก
+    if (item === "" || borrower === "") {
+        return;
+    }
+
+    saveBtn.disabled = true;
+    saveBtn.textContent = "กำลังบันทึก...";
+
+    try {
+
+        const url = `${SUPABASE_URL}/rest/v1/borrow`;
+
+        const response = await fetch(url, {
+            method: "POST",
+            headers: {
+                "apikey": SUPABASE_KEY,
+                "Content-Type": "application/json",
+                "Prefer": "return=minimal"
+            },
+            body: JSON.stringify({
+                item: item,
+                borrower: borrower,
+                status: "ยืมอยู่",
+                created_at: new Date().toISOString()
+            })
+        });
+
+        if (!response.ok) {
+            const message = await response.text();
+
+            throw new Error(
+                `HTTP ${response.status}: ${message}`
+            );
+        }
+
+        // บันทึกสำเร็จ
+        document.getElementById("borrowForm").reset();
+
+        successMessage.textContent = "บันทึกข้อมูลสำเร็จ!";
+        successMessage.style.display = "block";
+
+        // โหลดรายการใหม่
+        await loadData();
+
+    } catch (error) {
+
+        console.error("Supabase Insert Error:", error);
+
+        errorBox.style.display = "block";
+        errorBox.textContent =
+            "บันทึกข้อมูลไม่สำเร็จ: " + error.message;
+
+    } finally {
+
+        saveBtn.disabled = false;
+        saveBtn.textContent = "บันทึกข้อมูล";
+
+    }
+
+});
 
 // 7. โหลดข้อมูลเมื่อเปิดหน้าเว็บ
 loadData();
