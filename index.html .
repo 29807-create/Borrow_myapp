@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ระบบยืมอุปกรณ์กีฬา</title>
+<title>HugHeart | พื้นที่รับฟังและส่งต่อกำลังใจ</title>
 
 <style>
 * {
@@ -15,242 +15,182 @@ body {
     margin: 0;
     padding: 20px;
     font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
+    background: #fdf2f8;
+    color: #334155;
 }
 
 .container {
-    width: 100%;
     max-width: 1100px;
     margin: auto;
-    padding: 22px;
+}
+
+.header {
     background: white;
-    border-radius: 14px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
-h1 {
-    text-align: center;
-    color: #2563eb;
-    font-size: 26px;
+.header h1 {
+    margin: 0 0 8px;
+    color: #db2777;
+    font-size: 27px;
 }
 
-.subtitle {
-    text-align: center;
+.header p {
+    margin: 0;
     color: #64748b;
-}
-
-/* ฟอร์มเพิ่มและแก้ไขข้อมูล */
-.form-box {
-    margin: 25px 0;
-    padding: 18px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-}
-
-.form-box h2 {
-    margin-top: 0;
-    font-size: 20px;
-    color: #2563eb;
-}
-
-.form-group {
-    margin-bottom: 15px;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 6px;
-    font-weight: bold;
-}
-
-.form-group input {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    font-size: 15px;
-}
-
-.form-group input:focus {
-    outline: 2px solid #93c5fd;
-    border-color: #2563eb;
-}
-
-.field-error {
-    display: block;
-    margin-top: 5px;
-    color: #dc2626;
-    font-size: 13px;
-}
-
-#successMessage {
-    display: none;
-    margin-top: 12px;
-    padding: 12px;
-    background: #dcfce7;
-    color: #166534;
-    border-radius: 8px;
+    line-height: 1.6;
 }
 
 .toolbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     flex-wrap: wrap;
-    gap: 10px;
-    margin: 20px 0;
+    margin-bottom: 16px;
+}
+
+.toolbar h2 {
+    margin: 0;
+    font-size: 20px;
 }
 
 button {
-    padding: 11px 18px;
-    background: #2563eb;
-    color: white;
     border: none;
-    border-radius: 8px;
+    background: #db2777;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 9px;
     cursor: pointer;
-    font-size: 15px;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #be185d;
 }
 
 button:disabled {
-    opacity: 0.5;
-    cursor: wait;
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
-/* ปุ่มจัดการข้อมูล */
-.action-buttons {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 5px;
-}
-
-.action-buttons button {
-    padding: 7px 9px;
-    font-size: 12px;
-}
-
-.edit-btn {
-    background: #f59e0b;
-}
-
-.return-btn {
-    background: #16a34a;
-}
-
-.delete-btn {
-    background: #dc2626;
-}
-
-.cancel-btn {
-    background: #64748b;
-    margin-left: 5px;
-}
-
-#errorBox {
-    display: none;
-    padding: 14px;
-    margin-bottom: 15px;
-    background: #fee2e2;
-    color: #991b1b;
-    border: 1px solid #ef4444;
-    border-radius: 8px;
-    overflow-wrap: anywhere;
-}
-
-#loading {
-    text-align: center;
-    padding: 20px;
-    color: #64748b;
+.table-card {
+    background: white;
+    padding: 16px;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    width: 100%;
 }
 
 .table-wrapper {
     width: 100%;
-    overflow: hidden;
+    overflow-x: auto;
 }
 
 table {
     width: 100%;
-    table-layout: fixed;
+    min-width: 750px;
     border-collapse: collapse;
 }
 
 th, td {
-    border: 1px solid #e2e8f0;
-    padding: 12px 7px;
-    text-align: center;
+    padding: 13px 12px;
+    text-align: left;
+    border-bottom: 1px solid #f1d5e5;
     font-size: 14px;
     overflow-wrap: anywhere;
-    word-break: break-word;
 }
 
 th {
-    background: #2563eb;
-    color: white;
+    background: #fce7f3;
+    color: #9d174d;
+    white-space: nowrap;
 }
 
-th:nth-child(1) { width: 7%; }
-th:nth-child(2) { width: 17%; }
-th:nth-child(3) { width: 17%; }
-th:nth-child(4) { width: 13%; }
-th:nth-child(5) { width: 23%; }
-th:nth-child(6) { width: 23%; }
-
-tr:nth-child(even) {
-    background: #f8fafc;
+tr:hover td {
+    background: #fff7fb;
 }
 
-.status {
+.badge {
     display: inline-block;
-    padding: 5px 8px;
-    border-radius: 6px;
+    padding: 5px 10px;
+    border-radius: 20px;
     font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
 }
 
-.borrowed {
-    background: #fef3c7;
-    color: #92400e;
+.anonymous {
+    background: #f3e8ff;
+    color: #7e22ce;
 }
 
-.returned {
-    background: #dcfce7;
-    color: #166534;
+.public {
+    background: #dbeafe;
+    color: #1d4ed8;
 }
 
-.empty {
-    text-align: center;
-    padding: 25px;
+.emotion {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+.error-box {
+    display: none;
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+}
+
+.count {
     color: #64748b;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.loading, .empty {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+}
+
+.footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 20px;
 }
 
 @media (max-width: 600px) {
     body {
-        padding: 8px;
-    }
-
-    .container {
         padding: 12px;
     }
 
-    h1 {
-        font-size: 21px;
+    .header {
+        padding: 18px;
     }
 
-    th, td {
-        font-size: 11px;
-        padding: 8px 3px;
+    .header h1 {
+        font-size: 22px;
     }
 
-    .action-buttons {
-        flex-direction: column;
+    .toolbar {
+        align-items: stretch;
     }
 
-    .action-buttons button {
+    .toolbar button {
         width: 100%;
-        padding: 6px 3px;
-        font-size: 10px;
+    }
+
+    .table-card {
+        padding: 10px;
     }
 }
 </style>
@@ -260,594 +200,207 @@ tr:nth-child(even) {
 
 <div class="container">
 
-    <h1>ระบบยืมอุปกรณ์กีฬา</h1>
-    <p class="subtitle">รายการยืมและคืนอุปกรณ์กีฬา</p>
+    <div class="header">
+        <h1>💗 HugHeart</h1>
+        <p>พื้นที่รับฟังและส่งต่อกำลังใจ</p>
+        <p>ทุกความรู้สึกมีความหมาย และทุกคนมีพื้นที่ให้รับฟัง</p>
+    </div>
 
-    <!-- ฟอร์มเพิ่มและแก้ไขข้อมูล -->
-    <div class="form-box">
-        <h2 id="formTitle">บันทึกการยืมอุปกรณ์</h2>
-
-        <form id="borrowForm">
-
-            <div class="form-group">
-                <label for="item">ของที่ยืม (item)</label>
-                <input
-                    type="text"
-                    id="item"
-                    placeholder="กรอกชื่ออุปกรณ์ที่ยืม"
-                >
-                <span id="itemError" class="field-error"></span>
-            </div>
-
-            <div class="form-group">
-                <label for="borrower">ผู้ยืม (borrower)</label>
-                <input
-                    type="text"
-                    id="borrower"
-                    placeholder="กรอกชื่อผู้ยืม"
-                >
-                <span id="borrowerError" class="field-error"></span>
-            </div>
-
-            <button type="submit" id="saveBtn">
-                บันทึกข้อมูล
-            </button>
-
-            <button
-                type="button"
-                id="cancelBtn"
-                class="cancel-btn"
-                style="display:none;"
-                onclick="cancelEdit()"
-            >
-                ยกเลิก
-            </button>
-
-            <div id="successMessage" role="status"></div>
-
-        </form>
+    <div id="errorBox" class="error-box">
+        <strong>เกิดข้อผิดพลาด!</strong>
+        <div id="errorMessage"></div>
     </div>
 
     <div class="toolbar">
-        <span id="count">กำลังโหลดข้อมูล...</span>
-
+        <h2>💌 เรื่องราวและกำลังใจ</h2>
         <button id="refreshBtn" onclick="loadData()">
-            ↻ โหลดข้อมูลใหม่
+            ↻ รีเฟรชข้อมูล
         </button>
     </div>
 
-    <div id="errorBox" role="alert"></div>
+    <div class="table-card">
 
-    <div id="loading">กำลังโหลดข้อมูล...</div>
+        <div class="count" id="count">
+            จำนวนเรื่องราว: 0 รายการ
+        </div>
 
-    <div class="table-wrapper">
-        <table>
-            <thead>
-                <tr>
-                    <th>id</th>
-                    <th>item</th>
-                    <th>borrower</th>
-                    <th>status</th>
-                    <th>created_at</th>
-                    <th>จัดการ</th>
-                </tr>
-            </thead>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ชื่อผู้ใช้งาน</th>
+                        <th>หัวข้อ</th>
+                        <th>ความรู้สึก</th>
+                        <th>การเปิดเผยตัวตน</th>
+                        <th>ข้อความกำลังใจ</th>
+                    </tr>
+                </thead>
 
-            <tbody id="borrowTable"></tbody>
-        </table>
+                <tbody id="listenTable">
+                    <tr>
+                        <td colspan="5" class="loading">
+                            กำลังโหลดข้อมูล...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        HugHeart | You are not alone 💗
     </div>
 
 </div>
 
 <script>
-
-// 1. ตั้งค่า Supabase
 const SUPABASE_URL =
-    "https://mutdyaqymshdlhhucwhz.supabase.co";
+    "https://updrddnydodecndnsrfr.supabase.co";
 
 const SUPABASE_KEY =
-    "sb_publishable_L1-6GdTit80Xt7BB2DDOGg_O_jNFn1-";
+    "sb_publishable_j7gtFXmJ3bjKzyqh-EJjYQ_56WD2hdn";
 
-// เก็บ ID ของรายการที่กำลังแก้ไข
-let editingId = null;
+// ชื่อตาราง Listen
+const API_URL =
+    SUPABASE_URL + "/rest/v1/Listen?select=*";
 
+const tableBody = document.getElementById("listenTable");
+const errorBox = document.getElementById("errorBox");
+const errorMessage = document.getElementById("errorMessage");
+const count = document.getElementById("count");
+const refreshBtn = document.getElementById("refreshBtn");
 
-// 2. โหลดข้อมูลจากตาราง borrow
+// ป้องกัน HTML injection
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+// ตรวจสอบค่าการไม่เปิดเผยตัวตน
+function isAnonymous(value) {
+    return value === true ||
+           String(value).toLowerCase() === "true";
+}
+
+// แสดงข้อมูลในตาราง
+function displayData(data) {
+
+    count.textContent =
+        `จำนวนเรื่องราว: ${data.length} รายการ`;
+
+    if (data.length === 0) {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="5" class="empty">
+                    ยังไม่มีเรื่องราวในระบบ
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tableBody.innerHTML = data.map(row => {
+
+        const anonymous = isAnonymous(row.anonymous);
+
+        return `
+            <tr>
+                <td>${escapeHTML(
+                    anonymous ? "ผู้ใช้งานไม่ระบุตัวตน" : row.username
+                )}</td>
+
+                <td>${escapeHTML(row.topic)}</td>
+
+                <td>
+                    <span class="badge emotion">
+                        ${escapeHTML(row.emotion)}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="badge ${
+                        anonymous ? "anonymous" : "public"
+                    }">
+                        ${anonymous ? "ไม่เปิดเผยตัวตน" : "เปิดเผยตัวตน"}
+                    </span>
+                </td>
+
+                <td>${escapeHTML(row.encouragement)}</td>
+            </tr>
+        `;
+
+    }).join("");
+}
+
+// โหลดข้อมูลจาก Supabase
 async function loadData() {
 
-    const table = document.getElementById("borrowTable");
-    const errorBox = document.getElementById("errorBox");
-    const loading = document.getElementById("loading");
-    const count = document.getElementById("count");
-    const button = document.getElementById("refreshBtn");
+    refreshBtn.disabled = true;
+    refreshBtn.textContent = "กำลังโหลด...";
 
     errorBox.style.display = "none";
-    errorBox.textContent = "";
 
-    loading.style.display = "block";
-    loading.textContent = "กำลังโหลดข้อมูล...";
-
-    table.innerHTML = "";
-    count.textContent = "กำลังโหลดข้อมูล...";
-    button.disabled = true;
+    tableBody.innerHTML = `
+        <tr>
+            <td colspan="5" class="loading">
+                กำลังโหลดข้อมูล...
+            </td>
+        </tr>
+    `;
 
     try {
 
-        const url =
-            `${SUPABASE_URL}/rest/v1/borrow?select=id,item,borrower,status,created_at&order=id.desc`;
-
-        const response = await fetch(url, {
+        const response = await fetch(API_URL, {
             method: "GET",
             headers: {
                 "apikey": SUPABASE_KEY,
-                "Accept": "application/json"
+                "Authorization": "Bearer " + SUPABASE_KEY,
+                "Content-Type": "application/json"
             }
         });
 
         if (!response.ok) {
-            const message = await response.text();
+            const error = await response.text();
 
             throw new Error(
-                `HTTP ${response.status}: ${message}`
+                `HTTP ${response.status}: ${error}`
             );
         }
 
         const data = await response.json();
 
-        loading.style.display = "none";
-
-        // 3. ตรวจสอบข้อมูล
-        if (!Array.isArray(data) || data.length === 0) {
-
-            count.textContent = "พบข้อมูล 0 รายการ";
-
-            table.innerHTML = `
-                <tr>
-                    <td colspan="6" class="empty">
-                        ยังไม่มีข้อมูลการยืมอุปกรณ์
-                    </td>
-                </tr>
-            `;
-
-            return;
-        }
-
-        // 4. แสดงจำนวนรายการ
-        count.textContent =
-            `พบข้อมูลทั้งหมด ${data.length} รายการ`;
-
-        // 5. แสดงข้อมูลในตาราง
-        data.forEach(item => {
-
-            const row = document.createElement("tr");
-
-            const values = [
-                item.id,
-                item.item,
-                item.borrower,
-                item.status,
-                item.created_at
-            ];
-
-            values.forEach((value, index) => {
-
-                const cell = document.createElement("td");
-
-                if (index === 3) {
-
-                    const badge = document.createElement("span");
-
-                    badge.className = "status";
-
-                    if (value === "คืนแล้ว") {
-                        badge.classList.add("returned");
-                    } else {
-                        badge.classList.add("borrowed");
-                    }
-
-                    badge.textContent = value ?? "-";
-                    cell.appendChild(badge);
-
-                } else if (index === 4 && value) {
-
-                    const date = new Date(value);
-
-                    cell.textContent =
-                        isNaN(date.getTime())
-                        ? value
-                        : date.toLocaleString("th-TH");
-
-                } else {
-
-                    cell.textContent = value ?? "-";
-
-                }
-
-                row.appendChild(cell);
-
-            });
-
-            // เพิ่มปุ่มจัดการในแต่ละแถว
-            const actionCell = document.createElement("td");
-
-            const actionDiv = document.createElement("div");
-            actionDiv.className = "action-buttons";
-
-            // ปุ่มแก้ไข
-            const editButton = document.createElement("button");
-            editButton.type = "button";
-            editButton.className = "edit-btn";
-            editButton.textContent = "แก้ไข";
-            editButton.onclick = () => editData(item);
-
-            // ปุ่มคืนแล้ว
-            const returnButton = document.createElement("button");
-            returnButton.type = "button";
-            returnButton.className = "return-btn";
-            returnButton.textContent = "คืนแล้ว";
-            returnButton.disabled = item.status === "คืนแล้ว";
-            returnButton.onclick = () => returnData(item.id);
-
-            // ปุ่มลบ
-            const deleteButton = document.createElement("button");
-            deleteButton.type = "button";
-            deleteButton.className = "delete-btn";
-            deleteButton.textContent = "ลบ";
-            deleteButton.onclick = () => deleteData(item.id);
-
-            actionDiv.appendChild(editButton);
-            actionDiv.appendChild(returnButton);
-            actionDiv.appendChild(deleteButton);
-
-            actionCell.appendChild(actionDiv);
-            row.appendChild(actionCell);
-
-            table.appendChild(row);
-
-        });
+        displayData(data);
 
     } catch (error) {
 
-        // 6. แสดง Error บนหน้าจอ
-        console.error("Supabase Error:", error);
-
-        loading.style.display = "none";
-        count.textContent = "โหลดข้อมูลไม่สำเร็จ";
-
-        errorBox.style.display = "block";
-        errorBox.textContent =
-            "เกิดข้อผิดพลาด: " + error.message;
-
-        table.innerHTML = `
+        tableBody.innerHTML = `
             <tr>
-                <td colspan="6" class="empty">
+                <td colspan="5" class="empty">
                     ไม่สามารถโหลดข้อมูลได้
                 </td>
             </tr>
         `;
 
-    } finally {
-
-        button.disabled = false;
-
-    }
-}
-
-
-// 3. เปิดฟอร์มแก้ไขพร้อมข้อมูลเดิม
-function editData(data) {
-
-    editingId = data.id;
-
-    document.getElementById("item").value = data.item ?? "";
-    document.getElementById("borrower").value = data.borrower ?? "";
-
-    document.getElementById("formTitle").textContent =
-        "แก้ไขข้อมูลการยืม";
-
-    document.getElementById("saveBtn").textContent =
-        "บันทึกการแก้ไข";
-
-    document.getElementById("cancelBtn").style.display =
-        "inline-block";
-
-    document.getElementById("itemError").textContent = "";
-    document.getElementById("borrowerError").textContent = "";
-
-    document.getElementById("successMessage").style.display = "none";
-    document.getElementById("errorBox").style.display = "none";
-
-    document.getElementById("borrowForm").scrollIntoView({
-        behavior: "smooth"
-    });
-
-}
-
-
-// 4. ยกเลิกการแก้ไข
-function cancelEdit() {
-
-    editingId = null;
-
-    document.getElementById("borrowForm").reset();
-
-    document.getElementById("formTitle").textContent =
-        "บันทึกการยืมอุปกรณ์";
-
-    document.getElementById("saveBtn").textContent =
-        "บันทึกข้อมูล";
-
-    document.getElementById("cancelBtn").style.display =
-        "none";
-
-    document.getElementById("itemError").textContent = "";
-    document.getElementById("borrowerError").textContent = "";
-
-    document.getElementById("successMessage").style.display = "none";
-
-}
-
-
-// 5. เปลี่ยนสถานะเป็นคืนแล้ว
-async function returnData(id) {
-
-    if (!confirm("ยืนยันว่ารายการนี้คืนอุปกรณ์แล้วใช่หรือไม่?")) {
-        return;
-    }
-
-    const errorBox = document.getElementById("errorBox");
-
-    errorBox.style.display = "none";
-
-    try {
-
-        const url =
-            `${SUPABASE_URL}/rest/v1/borrow?id=eq.${encodeURIComponent(id)}`;
-
-        const response = await fetch(url, {
-            method: "PATCH",
-            headers: {
-                "apikey": SUPABASE_KEY,
-                "Content-Type": "application/json",
-                "Prefer": "return=minimal"
-            },
-            body: JSON.stringify({
-                status: "คืนแล้ว"
-            })
-        });
-
-        if (!response.ok) {
-            const message = await response.text();
-
-            throw new Error(
-                `HTTP ${response.status}: ${message}`
-            );
-        }
-
-        alert("เปลี่ยนสถานะเป็นคืนแล้วสำเร็จ!");
-
-        await loadData();
-
-    } catch (error) {
-
-        console.error("Supabase Update Status Error:", error);
+        count.textContent = "โหลดข้อมูลไม่สำเร็จ";
 
         errorBox.style.display = "block";
-        errorBox.textContent =
-            "เปลี่ยนสถานะไม่สำเร็จ: " + error.message;
-
-    }
-
-}
-
-
-// 6. ลบข้อมูล
-async function deleteData(id) {
-
-    if (!confirm("คุณต้องการลบรายการนี้ใช่หรือไม่? ข้อมูลจะถูกลบถาวร")) {
-        return;
-    }
-
-    const errorBox = document.getElementById("errorBox");
-
-    errorBox.style.display = "none";
-
-    try {
-
-        const url =
-            `${SUPABASE_URL}/rest/v1/borrow?id=eq.${encodeURIComponent(id)}`;
-
-        const response = await fetch(url, {
-            method: "DELETE",
-            headers: {
-                "apikey": SUPABASE_KEY,
-                "Prefer": "return=minimal"
-            }
-        });
-
-        if (!response.ok) {
-            const message = await response.text();
-
-            throw new Error(
-                `HTTP ${response.status}: ${message}`
-            );
-        }
-
-        // ถ้ากำลังแก้ไขรายการเดียวกับที่ลบ ให้ยกเลิกการแก้ไข
-        if (editingId === id) {
-            cancelEdit();
-        }
-
-        alert("ลบข้อมูลสำเร็จ!");
-
-        await loadData();
-
-    } catch (error) {
-
-        console.error("Supabase Delete Error:", error);
-
-        errorBox.style.display = "block";
-        errorBox.textContent =
-            "ลบข้อมูลไม่สำเร็จ: " + error.message;
-
-    }
-
-}
-
-
-// 7. เพิ่มข้อมูลใหม่หรือบันทึกการแก้ไข
-document.getElementById("borrowForm")
-.addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-    const itemInput = document.getElementById("item");
-    const borrowerInput = document.getElementById("borrower");
-
-    const itemError = document.getElementById("itemError");
-    const borrowerError = document.getElementById("borrowerError");
-
-    const saveBtn = document.getElementById("saveBtn");
-    const errorBox = document.getElementById("errorBox");
-    const successMessage = document.getElementById("successMessage");
-
-    const item = itemInput.value.trim();
-    const borrower = borrowerInput.value.trim();
-
-    // ล้างข้อความแจ้งเตือนเดิม
-    itemError.textContent = "";
-    borrowerError.textContent = "";
-    errorBox.style.display = "none";
-    successMessage.style.display = "none";
-
-    // ตรวจสอบช่องของที่ยืม
-    if (item === "") {
-        itemError.textContent = "กรุณากรอกของที่ยืม";
-    }
-
-    // ตรวจสอบช่องผู้ยืม
-    if (borrower === "") {
-        borrowerError.textContent = "กรุณากรอกชื่อผู้ยืม";
-    }
-
-    // ถ้ากรอกไม่ครบ หยุดการบันทึก
-    if (item === "" || borrower === "") {
-        return;
-    }
-
-    saveBtn.disabled = true;
-    saveBtn.textContent = editingId !== null
-        ? "กำลังบันทึกการแก้ไข..."
-        : "กำลังบันทึก...";
-
-    try {
-
-        let url;
-        let method;
-        let body;
-
-        if (editingId !== null) {
-
-            // แก้ไขข้อมูลเดิม
-            url =
-                `${SUPABASE_URL}/rest/v1/borrow?id=eq.${encodeURIComponent(editingId)}`;
-
-            method = "PATCH";
-
-            body = {
-                item: item,
-                borrower: borrower
-            };
-
-        } else {
-
-            // เพิ่มข้อมูลใหม่
-            url = `${SUPABASE_URL}/rest/v1/borrow`;
-
-            method = "POST";
-
-            body = {
-                item: item,
-                borrower: borrower,
-                status: "ยืมอยู่",
-                created_at: new Date().toISOString()
-            };
-
-        }
-
-        const response = await fetch(url, {
-            method: method,
-            headers: {
-                "apikey": SUPABASE_KEY,
-                "Content-Type": "application/json",
-                "Prefer": "return=minimal"
-            },
-            body: JSON.stringify(body)
-        });
-
-        if (!response.ok) {
-            const message = await response.text();
-
-            throw new Error(
-                `HTTP ${response.status}: ${message}`
-            );
-        }
-
-        // บันทึกสำเร็จ
-        const wasEditing = editingId !== null;
-
-        document.getElementById("borrowForm").reset();
-
-        // คืนค่าฟอร์มเป็นโหมดเพิ่มข้อมูล
-        editingId = null;
-
-        document.getElementById("formTitle").textContent =
-            "บันทึกการยืมอุปกรณ์";
-
-        document.getElementById("saveBtn").textContent =
-            "บันทึกข้อมูล";
-
-        document.getElementById("cancelBtn").style.display =
-            "none";
-
-        successMessage.textContent = wasEditing
-            ? "แก้ไขข้อมูลสำเร็จ!"
-            : "บันทึกข้อมูลสำเร็จ!";
-
-        successMessage.style.display = "block";
-
-        // โหลดรายการใหม่
-        await loadData();
-
-        // แสดงข้อความสำเร็จหลังโหลดข้อมูล
-        successMessage.textContent = wasEditing
-            ? "แก้ไขข้อมูลสำเร็จ!"
-            : "บันทึกข้อมูลสำเร็จ!";
-
-        successMessage.style.display = "block";
-
-    } catch (error) {
-
-        console.error("Supabase Insert/Update Error:", error);
-
-        errorBox.style.display = "block";
-        errorBox.textContent =
-            "บันทึกข้อมูลไม่สำเร็จ: " + error.message;
+        errorMessage.textContent = error.message;
 
     } finally {
 
-        saveBtn.disabled = false;
-
-        saveBtn.textContent = editingId !== null
-            ? "บันทึกการแก้ไข"
-            : "บันทึกข้อมูล";
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = "↻ รีเฟรชข้อมูล";
 
     }
+}
 
-});
-
-
-// 8. โหลดข้อมูลเมื่อเปิดหน้าเว็บ
+// โหลดข้อมูลเมื่อเปิดหน้าเว็บ
 loadData();
 
 </script>
